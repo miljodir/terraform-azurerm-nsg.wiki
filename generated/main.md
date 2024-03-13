@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.0.0"
+  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.1.0"
 
   # also any inputs for the module (see below)
 }
@@ -43,7 +43,6 @@ No modules.
 | Name | Type |
 |------|------|
 | [azurerm_network_security_group.nsg](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_group) | resource |
-| [azurerm_network_security_rule.custom_rules](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_rule) | resource |
 | [azurerm_network_security_rule.custom_rules_for](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_rule) | resource |
 | [azurerm_network_security_rule.default_rules_for](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_rule) | resource |
 
@@ -57,7 +56,6 @@ No modules.
 | <a name="input_location"></a> [location](#input\_location) | Location (Azure Region) for the network security group. | `string` | `"norwayeast"` | no |
 | <a name="input_security_group_name"></a> [security\_group\_name](#input\_security\_group\_name) | Network security group name | `string` | `"nsg"` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | The tags to associate with your network security group. | `map(string)` | `{}` | no |
-| <a name="input_use_for_each"></a> [use\_for\_each](#input\_use\_for\_each) | Use for\_each instead of count. Defaults to false. | `bool` | `false` | no |
 
 ## Outputs
 
@@ -71,10 +69,16 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.0 (2024-03-13)
+* PR [#2](https://github.com/miljodir/terraform-azurerm-nsg/pull/2) - Remove possibility to run something apart from for_each on nsg rules
+
+```
+Removes support for non for-each rules as these cause issues when being shuffled around.
+```
+
 ## 1.0.0 (2023-11-30)
 * PR [#1](https://github.com/miljodir/terraform-azurerm-nsg/pull/1) - Add outline for v1 module
 
 ```
 Creates v1 tag of existing module
 ```
-
