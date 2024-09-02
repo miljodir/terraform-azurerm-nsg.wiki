@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.1.0"
+  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.1.1"
 
   # also any inputs for the module (see below)
 }
@@ -26,13 +26,13 @@ module "main" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 3.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 3.0, < 5.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 3.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 3.0, < 5.0 |
 
 ## Modules
 
@@ -69,6 +69,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.1 (2024-09-02)
+* PR [#3](https://github.com/miljodir/terraform-azurerm-nsg/pull/3) - Multi-repo update: Ensure terraform uses azurerm 4.0 provider
+
+```
+Preparation for 4.0 upgrade
+```
+
 ## 1.1.0 (2024-03-13)
 * PR [#2](https://github.com/miljodir/terraform-azurerm-nsg/pull/2) - Remove possibility to run something apart from for_each on nsg rules
 
