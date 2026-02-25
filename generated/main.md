@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.1.1"
+  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.2.0"
 
   # also any inputs for the module (see below)
 }
@@ -55,6 +55,7 @@ No modules.
 | <a name="input_disable_microsegmentation"></a> [disable\_microsegmentation](#input\_disable\_microsegmentation) | Disable microsegmentation between subnets? Should only be used if necessary. Defaults to false. | `bool` | `false` | no |
 | <a name="input_location"></a> [location](#input\_location) | Location (Azure Region) for the network security group. | `string` | `"norwayeast"` | no |
 | <a name="input_security_group_name"></a> [security\_group\_name](#input\_security\_group\_name) | Network security group name | `string` | `"nsg"` | no |
+| <a name="input_subnets"></a> [subnets](#input\_subnets) | A map of subnet names to CIDR ranges in the virtual network, for use in NSG rules | `map(string)` | `{}` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | The tags to associate with your network security group. | `map(string)` | `{}` | no |
 
 ## Outputs
@@ -69,6 +70,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.0 (2026-02-25)
+* PR [#5](https://github.com/miljodir/terraform-azurerm-nsg/pull/5) - ipam-subnet-nsg-logic
+
+```
+Accept map var.subnets which can be used in NSG rules to specify (key) name of source/destination subnet instead of IP range directly. This allows for a more flexible setup that works well with IPAM.
+```
+
 ## 1.1.1 (2024-09-02)
 * PR [#3](https://github.com/miljodir/terraform-azurerm-nsg/pull/3) - Multi-repo update: Ensure terraform uses azurerm 4.0 provider
 
