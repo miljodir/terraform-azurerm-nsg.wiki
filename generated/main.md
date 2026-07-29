@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.2.0"
+  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.3.0"
 
   # also any inputs for the module (see below)
 }
@@ -26,13 +26,13 @@ module "main" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 3.0, < 5.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.0, < 6.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 3.0, < 5.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.0, < 6.0 |
 
 ## Modules
 
@@ -70,6 +70,14 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.3.0 (2026-07-29)
+* PR [#6](https://github.com/miljodir/terraform-azurerm-nsg/pull/6) - Multi-repo update: support azurerm 5.0
+
+```
+Upgrades the module's constraints to work with azurerm 5.0
+Fixes breaking changes in the upgrade (if any)
+```
+
 ## 1.2.0 (2026-02-25)
 * PR [#5](https://github.com/miljodir/terraform-azurerm-nsg/pull/5) - ipam-subnet-nsg-logic
 
