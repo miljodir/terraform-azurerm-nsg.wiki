@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.3.0"
+  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.4.0"
 
   # also any inputs for the module (see below)
 }
@@ -51,6 +51,7 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Name of the resource group | `string` | n/a | yes |
+| <a name="input_allow_azure_load_balancer_inbound"></a> [allow\_azure\_load\_balancer\_inbound](#input\_allow\_azure\_load\_balancer\_inbound) | Allow AzureLoadBalancer health probes. Null defaults to whether security\_group\_name starts with lowercase p; explicit true or false overrides the name-based default. Unnecessary if custom rules already permit required probes. Ignored when disable\_microsegmentation is true. | `bool` | `null` | no |
 | <a name="input_custom_rules"></a> [custom\_rules](#input\_custom\_rules) | Security rules for the network security group using this format name = [priority, direction, access, protocol, source\_port\_range, destination\_port\_range, source\_address\_prefix, destination\_address\_prefix, description] | `any` | `[]` | no |
 | <a name="input_disable_microsegmentation"></a> [disable\_microsegmentation](#input\_disable\_microsegmentation) | Disable microsegmentation between subnets? Should only be used if necessary. Defaults to false. | `bool` | `false` | no |
 | <a name="input_location"></a> [location](#input\_location) | Location (Azure Region) for the network security group. | `string` | `"norwayeast"` | no |
@@ -70,6 +71,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.4.0 (2026-11-07)
+* PR [#8](https://github.com/miljodir/terraform-azurerm-nsg/pull/8) - feat: default LB probes from names and remove GatewayManager rule
+
+```
+Remove the module-managed GatewayManager inbound rule; consumers requiring standard Application Gateway v2 infrastructure access must supply custom rules (see README example). Azure Load Balancer probes now default on only when the NSG name starts with lowercase p; allow_azure_load_balancer_inbound defaults to null, with explicit true/false overrides. DenyAllInbound, probe priority 4095, and disable_microsegmentation behavior are unchanged. COMPATIBILITY WARNING (minor release): non-p probe consumers must explicitly allow required traffic, and all GatewayManager consumers must supply custom rules before upgrading. Older VNet 1.4.1/2.0.1 can resolve this NSG update via ~> 1.0 without a VNet upgrade but do not expose the override or resolve it from the VNet name. Review custom denies and duplicate rule ownership during migration.
+```
+
 ## 1.3.0 (2026-07-29)
 * PR [#6](https://github.com/miljodir/terraform-azurerm-nsg/pull/6) - Multi-repo update: support azurerm 5.0
 
