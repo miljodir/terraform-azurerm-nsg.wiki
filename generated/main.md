@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.4.0"
+  source = "git@github.com:miljodir/terraform-azurerm-nsg?ref=1.4.1"
 
   # also any inputs for the module (see below)
 }
@@ -52,7 +52,7 @@ No modules.
 |------|-------------|------|---------|:--------:|
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Name of the resource group | `string` | n/a | yes |
 | <a name="input_allow_azure_load_balancer_inbound"></a> [allow\_azure\_load\_balancer\_inbound](#input\_allow\_azure\_load\_balancer\_inbound) | Allow AzureLoadBalancer health probes. Null defaults to whether security\_group\_name starts with lowercase p; explicit true or false overrides the name-based default. Unnecessary if custom rules already permit required probes. Ignored when disable\_microsegmentation is true. | `bool` | `null` | no |
-| <a name="input_custom_rules"></a> [custom\_rules](#input\_custom\_rules) | Security rules for the network security group using this format name = [priority, direction, access, protocol, source\_port\_range, destination\_port\_range, source\_address\_prefix, destination\_address\_prefix, description] | `any` | `[]` | no |
+| <a name="input_custom_rules"></a> [custom\_rules](#input\_custom\_rules) | Security rules for the network security group using this format name = [priority, direction, access, protocol, source\_port\_range, destination\_port\_range, source\_address\_prefix, destination\_address\_prefix, description]. Omitted or null source\_port\_range defaults to '*'; comma-separated source ports and ranges are split and trimmed. | `any` | `[]` | no |
 | <a name="input_disable_microsegmentation"></a> [disable\_microsegmentation](#input\_disable\_microsegmentation) | Disable microsegmentation between subnets? Should only be used if necessary. Defaults to false. | `bool` | `false` | no |
 | <a name="input_location"></a> [location](#input\_location) | Location (Azure Region) for the network security group. | `string` | `"norwayeast"` | no |
 | <a name="input_security_group_name"></a> [security\_group\_name](#input\_security\_group\_name) | Network security group name | `string` | `"nsg"` | no |
@@ -71,6 +71,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.4.1 (2026-11-07)
+* PR [#9](https://github.com/miljodir/terraform-azurerm-nsg/pull/9) - Fix null custom-rule source port defaults
+
+```
+Fixed custom NSG rules with an explicitly null source_port_range failing during planning. Omitted and null source ports now consistently default to '*', while explicit wildcard, empty-string and comma-separated source ports retain their existing behavior. Test files are excluded from module release detection.
+```
+
 ## 1.4.0 (2026-11-07)
 * PR [#8](https://github.com/miljodir/terraform-azurerm-nsg/pull/8) - feat: default LB probes from names and remove GatewayManager rule
 
